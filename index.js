@@ -1,3 +1,6 @@
-export const multiply = (a, b)=>{
-    return a * b;
-}
+export const divide = (a, b) => {
+  if (b === 0) {
+    throw new Error("Деление на ноль невозможно");
+  }
+  return a / b;
+};

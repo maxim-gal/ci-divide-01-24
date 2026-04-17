@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Калькулятор деления</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      max-width: 500px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #f5f7fb;
+    }
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    }
+    h1 {
+      text-align: center;
+      color: #1e293b;
+      font-weight: 600;
+    }
+    .input-group {
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: #334155;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      font-size: 1rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      box-sizing: border-box;
+      transition: 0.2s;
+    }
+    input:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+    }
+    button {
+      width: 100%;
+      background: #3b82f6;
+      color: white;
+      border: none;
+      padding: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #2563eb;
+    }
+    .result {
+      margin-top: 25px;
+      padding: 15px;
+      background: #f1f5f9;
+      border-radius: 12px;
+      text-align: center;
+      font-size: 1.2rem;
+    }
+    .error {
+      color: #dc2626;
+      font-weight: 500;
+    }
+    hr {
+      margin: 20px 0;
+      border: none;
+      border-top: 1px solid #e2e8f0;
+    }
+  </style>
+</head>
+<body>
+<div class="card">
+  <h1>➗ Деление чисел</h1>
+  <div class="input-group">
+    <label>Делимое (a)</label>
+    <input type="number" id="dividend" placeholder="например, 10" value="10">
+  </div>
+  <div class="input-group">
+    <label>Делитель (b)</label>
+    <input type="number" id="divisor" placeholder="например, 2" value="2">
+  </div>
+  <button id="calcBtn">Вычислить a ÷ b</button>
+  <div class="result" id="resultArea">
+    Результат появится здесь
+  </div>
+</div>
+
+<script type="module">
+  import { divide } from './index.js';
+
+  const dividendInput = document.getElementById('dividend');
+  const divisorInput = document.getElementById('divisor');
+  const calcBtn = document.getElementById('calcBtn');
+  const resultArea = document.getElementById('resultArea');
+
+  function calculate() {
+    const a = parseFloat(dividendInput.value);
+    const b = parseFloat(divisorInput.value);
+
+    if (isNaN(a) || isNaN(b)) {
+      resultArea.innerHTML = '<span class="error">❌ Введите оба числа</span>';
+      return;
+    }
+
+    try {
+      const result = divide(a, b);
+      resultArea.innerHTML = `${a} ÷ ${b} = <strong>${result}</strong>`;
+    } catch (error) {
+      resultArea.innerHTML = `<span class="error">⚠️ Ошибка: ${error.message}</span>`;
+    }
+  }
+
+  calcBtn.addEventListener('click', calculate);
+  // Первый автоматический расчёт при загрузке
+  calculate();
+</script>
+</body>
+</html>
